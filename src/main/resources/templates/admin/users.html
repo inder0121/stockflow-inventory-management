@@ -1,0 +1,670 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Users | StockFlow Admin</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+
+</head>
+
+<body class="admin-body">
+
+    <!-- Shared Navigation -->
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+    <div class="container-fluid admin-container">
+
+        <div class="row g-4">
+
+            <!-- Admin Sidebar -->
+            <aside class="col-lg-3 col-xl-2">
+
+                <div class="admin-sidebar">
+
+                    <div class="sidebar-brand">
+                        <i class="bi bi-shield-lock-fill"></i>
+                        <span>Admin Panel</span>
+                    </div>
+
+                    <p class="sidebar-label">MANAGEMENT</p>
+
+                    <a th:href="@{/admin/dashboard}"
+                       class="sidebar-link">
+                        <i class="bi bi-grid-1x2-fill"></i>
+                        Dashboard
+                    </a>
+
+                    <a th:href="@{/admin/products}"
+                       class="sidebar-link">
+                        <i class="bi bi-box-seam"></i>
+                        Manage Products
+                    </a>
+
+                    <a th:href="@{/admin/users}"
+                       class="sidebar-link active">
+                        <i class="bi bi-people"></i>
+                        Manage Users
+                    </a>
+
+                    <p class="sidebar-label mt-4">STOCKFLOW</p>
+
+                    <a th:href="@{/inventory/dashboard}"
+                       class="sidebar-link">
+                        <i class="bi bi-bar-chart-line"></i>
+                        Inventory Statistics
+                    </a>
+
+                    <a th:href="@{/}"
+                       class="sidebar-link">
+                        <i class="bi bi-house-door"></i>
+                        Back to Home
+                    </a>
+
+                    <form th:action="@{/logout}" method="post">
+
+                        <button type="submit"
+                                class="sidebar-link logout-link">
+
+                            <i class="bi bi-box-arrow-right"></i>
+                            Logout
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </aside>
+
+            <!-- Main Content -->
+            <main class="col-lg-9 col-xl-10">
+
+                <!-- Breadcrumb -->
+                <nav aria-label="breadcrumb">
+
+                    <ol class="breadcrumb">
+
+                        <li class="breadcrumb-item">
+
+                            <a th:href="@{/admin/dashboard}">
+                                Admin Dashboard
+                            </a>
+
+                        </li>
+
+                        <li class="breadcrumb-item active"
+                            aria-current="page">
+                            Manage Users
+                        </li>
+
+                    </ol>
+
+                </nav>
+
+                <!-- Page Header -->
+                <div class="admin-page-header">
+
+                    <div>
+
+                        <h1>
+                            <i class="bi bi-people-fill"></i>
+                            Manage Users
+                        </h1>
+
+                        <p>
+                            Monitor registered accounts,
+                            assigned roles and account status.
+                        </p>
+
+                    </div>
+
+                    <a th:href="@{/admin/dashboard}"
+                       class="btn btn-outline-primary">
+
+                        <i class="bi bi-arrow-left me-1"></i>
+                        Back to Dashboard
+
+                    </a>
+
+                </div>
+
+                <!-- Success Message -->
+                <div th:if="${successMessage != null}"
+                     class="alert alert-success alert-dismissible fade show"
+                     role="alert">
+
+                    <i class="bi bi-check-circle-fill me-2"></i>
+
+                    <span th:text="${successMessage}"></span>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert"
+                            aria-label="Close">
+                    </button>
+
+                </div>
+
+                <!-- Error Message -->
+                <div th:if="${errorMessage != null}"
+                     class="alert alert-danger alert-dismissible fade show"
+                     role="alert">
+
+                    <i class="bi bi-exclamation-circle-fill me-2"></i>
+
+                    <span th:text="${errorMessage}"></span>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert"
+                            aria-label="Close">
+                    </button>
+
+                </div>
+
+                <!-- Summary Cards -->
+                <div class="row g-3 mb-4">
+
+                    <div class="col-md-4">
+
+                        <div class="stat-card">
+
+                            <div class="stat-icon icon-purple">
+                                <i class="bi bi-people-fill"></i>
+                            </div>
+
+                            <p>Total Users</p>
+
+                            <h2 th:text="${#lists.size(users)}">
+                                0
+                            </h2>
+
+                            <small>Registered accounts</small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <div class="stat-card">
+
+                            <div class="stat-icon icon-green">
+                                <i class="bi bi-person-check-fill"></i>
+                            </div>
+
+                            <p>Enabled Accounts</p>
+
+                            <h2 th:text="${#lists.size(users.?[enabled() == true])}">
+                                0
+                            </h2>
+
+                            <small>Accounts enabled for login</small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <div class="stat-card">
+
+                            <div class="stat-icon icon-red">
+                                <i class="bi bi-person-x-fill"></i>
+                            </div>
+
+                            <p>Disabled Accounts</p>
+
+                            <h2 th:text="${#lists.size(users.?[enabled() == false])}">
+                                0
+                            </h2>
+
+                            <small>Accounts disabled for login</small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- User Management Table -->
+                <div class="admin-table-card mb-4">
+
+                    <div class="d-flex flex-wrap
+                                justify-content-between
+                                align-items-center gap-3 mb-4">
+
+                        <div>
+
+                            <h5 class="fw-bold mb-1">
+                                Registered Users
+                            </h5>
+
+                            <small class="text-secondary">
+                                Review all StockFlow user accounts
+                            </small>
+
+                        </div>
+
+                        <!-- Search -->
+                        <div class="input-group"
+                             style="max-width: 300px;">
+
+                            <span class="input-group-text bg-white">
+                                <i class="bi bi-search"></i>
+                            </span>
+
+                            <input type="search"
+                                   id="userSearch"
+                                   class="form-control"
+                                   aria-label="Search users"
+                                   placeholder="Search users">
+
+                        </div>
+
+                    </div>
+
+                    <!-- Filters -->
+                    <div class="row g-3 mb-4">
+
+                        <div class="col-md-6">
+
+                            <label for="roleFilter"
+                                   class="form-label">
+                                Filter by Role
+                            </label>
+
+                            <select id="roleFilter"
+                                    class="form-select">
+
+                                <option value="">All Roles</option>
+                                <option value="ADMIN">Admin</option>
+                                <option value="STAFF">Staff</option>
+                                <option value="VIEWER">Viewer</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label for="statusFilter"
+                                   class="form-label">
+                                Filter by Status
+                            </label>
+
+                            <select id="statusFilter"
+                                    class="form-select">
+
+                                <option value="">All Statuses</option>
+                                <option value="enabled">Enabled</option>
+                                <option value="disabled">Disabled</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Empty State -->
+                    <div th:if="${#lists.isEmpty(users)}"
+                         class="empty-state">
+
+                        <i class="bi bi-people"></i>
+
+                        <h5>No registered users</h5>
+
+                        <p>
+                            Registered accounts will appear here.
+                        </p>
+
+                    </div>
+
+                    <!-- Users Table -->
+                    <div th:unless="${#lists.isEmpty(users)}"
+                         class="table-responsive">
+
+                        <table class="table align-middle">
+
+                            <thead>
+
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Full Name</th>
+                                    <th>Username</th>
+                                    <th>Email Address</th>
+                                    <th>Role</th>
+                                   <th>Status</th>
+                                   <th>Actions</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr th:each="account : ${users}"
+                                    class="user-row"
+                                    th:attr="data-role=${account.role()},
+                                    data-status=${account.enabled() ? 'enabled' : 'disabled'}">
+
+                                    <td th:text="${account.id()}">
+                                    </td>
+
+                                    <td>
+
+                                        <div class="d-flex
+                                                    align-items-center
+                                                    gap-2">
+
+                                            <i class="bi bi-person-circle
+                                                      fs-4 text-secondary">
+                                            </i>
+
+                                            <span class="fw-semibold"
+                                                  th:text="${account.fullName()}">
+                                            </span>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>
+
+                                        <span th:text="${account.username()}">
+                                        </span>
+
+                                        <span th:if="${account.username() == currentUsername}"
+                                              class="badge text-bg-primary ms-1">
+                                            You
+                                        </span>
+
+                                    </td>
+
+                                    <td th:text="${account.email()}">
+                                    </td>
+
+                                    <!-- Role Badge -->
+                                    <td>
+
+                                        <span class="role-badge"
+                                              th:classappend="${account.role() == 'ADMIN'
+                                              ? 'role-admin'
+                                              : (account.role() == 'STAFF'
+                                              ? 'role-staff'
+                                              : 'role-viewer')}"
+                                              th:text="${account.role()}">
+
+                                        </span>
+
+                                    </td>
+
+                                    <!-- Account Status -->
+
+<!-- Account Status -->
+<td>
+
+    <span th:if="${account.enabled()}"
+          class="account-enabled">
+
+        <i class="bi bi-check-circle"></i>
+        Enabled
+
+    </span>
+
+    <span th:unless="${account.enabled()}"
+          class="account-disabled">
+
+        <i class="bi bi-x-circle"></i>
+        Disabled
+
+    </span>
+
+</td>
+
+<!-- Account Actions -->
+<td>
+
+    <div class="table-actions">
+
+        <a th:href="@{/admin/users/edit/{id}(id=${account.id()})}"
+           class="btn btn-sm btn-outline-primary">
+
+            <i class="bi bi-pencil-square"></i>
+            Edit
+
+        </a>
+
+    </div>
+
+</td>
+
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <!-- No Search Results -->
+                    <div id="noUserResults"
+                         class="empty-state d-none">
+
+                        <i class="bi bi-search"></i>
+
+                        <h5>No matching users</h5>
+
+                        <p>
+                            Try changing your search or filters.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Role Information -->
+                <h4 class="section-title mb-3">
+                    User Roles and Permissions
+                </h4>
+
+                <div class="row g-3 mb-4">
+
+                    <div class="col-md-4">
+
+                        <div class="action-card">
+
+                            <div class="stat-icon icon-red">
+                                <i class="bi bi-shield-lock-fill"></i>
+                            </div>
+
+                            <h5>Administrator</h5>
+
+                            <p>
+                                Full access to administrative pages,
+                                product management and user records.
+                            </p>
+
+                            <span class="role-badge role-admin">
+                                ADMIN
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <div class="action-card">
+
+                            <div class="stat-icon icon-blue">
+                                <i class="bi bi-person-workspace"></i>
+                            </div>
+
+                            <h5>Staff Member</h5>
+
+                            <p>
+                                Can view, add and edit products.
+                                Cannot delete products or access
+                                the admin panel.
+                            </p>
+
+                            <span class="role-badge role-staff">
+                                STAFF
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <div class="action-card">
+
+                            <div class="stat-icon icon-green">
+                                <i class="bi bi-eye-fill"></i>
+                            </div>
+
+                            <h5>Viewer</h5>
+
+                            <p>
+                                Can browse the product catalog
+                                without modifying inventory
+                                or accessing administration.
+                            </p>
+
+                            <span class="role-badge role-viewer">
+                                VIEWER
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Security Information -->
+                <div class="alert alert-info">
+
+                    <i class="bi bi-shield-check me-2"></i>
+
+                    <strong>Account Security:</strong>
+
+                    Passwords are protected using BCrypt hashing.
+                    Passwords and password hashes are never
+                    displayed in this administrative interface.
+
+                </div>
+
+                <footer class="admin-footer">
+
+                    <p class="mb-1">
+                        StockFlow Inventory Management System
+                    </p>
+
+                    <small>
+                        Admin Module developed by Inderjeet Singh Gharu
+                        | CPAN-228 Deliverable 2
+                    </small>
+
+                </footer>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <!-- User Search and Filtering -->
+    <script>
+
+        const userSearch =
+            document.getElementById("userSearch");
+
+        const roleFilter =
+            document.getElementById("roleFilter");
+
+        const statusFilter =
+            document.getElementById("statusFilter");
+
+        const userRows =
+            document.querySelectorAll(".user-row");
+
+        const noUserResults =
+            document.getElementById("noUserResults");
+
+        function filterUsers() {
+
+            const keyword =
+                userSearch.value.toLowerCase().trim();
+
+            const selectedRole = roleFilter.value;
+
+            const selectedStatus = statusFilter.value;
+
+            let visibleCount = 0;
+
+            userRows.forEach(function (row) {
+
+                const rowText =
+                    row.textContent.toLowerCase();
+
+                const matchesSearch =
+                    rowText.includes(keyword);
+
+                const matchesRole =
+                    selectedRole === "" ||
+                    row.dataset.role === selectedRole;
+
+                const matchesStatus =
+                    selectedStatus === "" ||
+                    row.dataset.status === selectedStatus;
+
+                const matches =
+                    matchesSearch &&
+                    matchesRole &&
+                    matchesStatus;
+
+                row.classList.toggle("d-none", !matches);
+
+                if (matches) {
+                    visibleCount++;
+                }
+
+            });
+
+            noUserResults.classList.toggle(
+                "d-none",
+                visibleCount !== 0 || userRows.length === 0
+            );
+
+        }
+
+        userSearch.addEventListener("input", filterUsers);
+
+        roleFilter.addEventListener("change", filterUsers);
+
+        statusFilter.addEventListener("change", filterUsers);
+
+    </script>
+
+</body>
+
+</html>

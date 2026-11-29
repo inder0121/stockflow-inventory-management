@@ -1,50 +1,30 @@
+
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<<<<<<< HEAD
-=======
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StockFlow | Products</title>
->>>>>>> a10daf3fb2be1171e69885481e378b65189d4c12
-
-<head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
 
     <title>Product Management | StockFlow</title>
 
-    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
           rel="stylesheet">
 
-    <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
           rel="stylesheet">
 
-    <!-- StockFlow Security Styles -->
     <link rel="stylesheet" th:href="@{/css/security.css}">
 
     <style>
-
         body {
             background: #f4f7fc;
             font-family: Arial, sans-serif;
             color: #1e293b;
         }
 
-        /* Dashboard Header */
-
         .dashboard-header {
-            background: linear-gradient(
-                120deg,
-                #14243d,
-                #1e40af,
-                #2563eb
-            );
+            background: linear-gradient(120deg, #14243d, #1e40af, #2563eb);
             color: white;
             padding: 35px;
             border-radius: 20px;
@@ -72,8 +52,6 @@
             border-radius: 10px;
             font-weight: 600;
         }
-
-        /* Statistics Cards */
 
         .stat-card {
             background: white;
@@ -121,8 +99,6 @@
             font-weight: 800;
             margin-bottom: 0;
         }
-
-        /* Product Table */
 
         .inventory-card {
             background: white;
@@ -219,8 +195,6 @@
             white-space: nowrap;
         }
 
-        /* Empty Inventory */
-
         .empty-state {
             text-align: center;
             padding: 65px 20px;
@@ -239,8 +213,6 @@
             font-size: 40px;
         }
 
-        /* Security Notice */
-
         .security-notice {
             background: #eff6ff;
             border: 1px solid #bfdbfe;
@@ -249,8 +221,6 @@
             border-radius: 12px;
             font-size: 14px;
         }
-
-        /* Delete Confirmation Modal */
 
         .modal-content {
             border: none;
@@ -270,15 +240,12 @@
             margin: 0 auto 20px;
         }
 
-        /* Footer */
-
         footer {
             color: #64748b;
             font-size: 13px;
         }
 
         @media (max-width: 768px) {
-
             .dashboard-header {
                 padding: 25px;
             }
@@ -290,44 +257,23 @@
             .inventory-header {
                 padding: 20px;
             }
-
         }
-
     </style>
-
 </head>
-<<<<<<< HEAD
 
 <body>
 
-<!-- Reusable Role-Based Navigation -->
-=======
-<body class="bg-light">
-
-<nav class="navbar navbar-dark" style="background:#20365c;">
-    <div class="container">
-        <a class="navbar-brand fw-bold" th:href="@{/}">StockFlow</a>
-        <a class="btn btn-outline-light btn-sm" th:href="@{/}">
-            Back to Home
-        </a>
-    </div>
-</nav>
->>>>>>> a10daf3fb2be1171e69885481e378b65189d4c12
-
+<!-- Shared Role-Based Navigation -->
 <div th:replace="~{fragments/navbar :: navbar}"></div>
-
 
 <main class="container-fluid px-3 px-lg-5 py-5">
 
     <!-- Dashboard Header -->
-
     <section class="dashboard-header mb-4">
 
-        <div class="d-flex flex-wrap justify-content-between
-                    align-items-center gap-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-4">
 
             <div>
-
                 <span class="dashboard-label">
                     <i class="bi bi-grid-fill me-2"></i>
                     INVENTORY WORKSPACE
@@ -341,37 +287,42 @@
                     Organize, update and securely manage
                     your StockFlow inventory.
                 </p>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+
+                <a th:href="@{/inventory/dashboard}"
+                   class="btn btn-outline-light">
+                    <i class="bi bi-bar-chart me-1"></i>
+                    View Statistics
+                </a>
+
+                <a th:href="@{/catalog}"
+                   class="btn btn-outline-light">
+                    <i class="bi bi-journal-text me-1"></i>
+                    Product Catalog
+                </a>
+
+                <a th:if="${canManageProducts}"
+                   th:href="@{/products/new}"
+                   class="btn btn-light add-product-btn">
+                    <i class="bi bi-plus-circle-fill me-2"></i>
+                    Add Product
+                </a>
 
             </div>
 
-            <!-- ADMIN and STAFF only -->
-
-            <a th:if="${canManageProducts}"
-               th:href="@{/products/new}"
-               class="btn btn-light add-product-btn">
-
-                <i class="bi bi-plus-circle-fill me-2"></i>
-                Add Product
-
-            </a>
-
-<<<<<<< HEAD
         </div>
 
     </section>
 
-
     <!-- Success Notification -->
-
     <div th:if="${successMessage != null}"
-         class="alert alert-success alert-dismissible
-                fade show shadow-sm rounded-3"
+         class="alert alert-success alert-dismissible fade show shadow-sm rounded-3"
          role="alert">
 
         <i class="bi bi-check-circle-fill me-2"></i>
-
         <strong>Success!</strong>
-
         <span th:text="${successMessage}"></span>
 
         <button type="button"
@@ -379,277 +330,60 @@
                 data-bs-dismiss="alert"
                 aria-label="Close">
         </button>
-
     </div>
 
+    <!-- Error Notification -->
+    <div th:if="${errorMessage != null}"
+         class="alert alert-danger alert-dismissible fade show"
+         role="alert">
+
+        <i class="bi bi-exclamation-circle-fill me-2"></i>
+        <span th:text="${errorMessage}"></span>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Close">
+        </button>
+    </div>
 
     <!-- Statistics Cards -->
-
     <section class="row g-4 mb-4">
 
         <!-- Total Products -->
-
         <div class="col-md-4">
-
             <div class="stat-card">
-
                 <div class="d-flex align-items-center gap-3">
 
                     <div class="stat-icon icon-blue">
-
                         <i class="bi bi-box-seam"></i>
-
                     </div>
 
                     <div>
-
                         <div class="stat-label">
-                            TOTAL PRODUCTS
+                            MATCHING PRODUCTS
                         </div>
 
                         <h3 class="stat-value"
-                            th:text="${#lists.size(products)}">
+                            th:text="${totalItems}">
                             0
                         </h3>
-
                     </div>
 
                 </div>
-
-=======
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-        <div>
-            <h1 class="fw-bold mb-1">Product Management</h1>
-            <p class="text-muted mb-0">
-                Search, filter and manage your inventory.
-            </p>
-        </div>
-
-        <div class="d-flex flex-wrap gap-2">
-            <a th:href="@{/inventory/dashboard}" class="btn btn-success">
-                View Statistics
-            </a>
-
-            <a th:href="@{/catalog}" class="btn btn-info text-white">
-                View Product Catalog
-            </a>
-
-            <a th:href="@{/products/new}" class="btn btn-primary">
-                + Add Product
-            </a>
-        </div>
-    </div>
-
-    <!-- Search and filters -->
-    <div class="card border-0 shadow-sm mb-4">
-        <div class="card-body">
-            <form th:action="@{/products}" method="get">
-
-                <div class="row g-3">
-                    <div class="col-md-4">
-                        <label class="form-label">Search Products</label>
-                        <input type="text" name="keyword"
-                               class="form-control"
-                               placeholder="Product name or SKU"
-                               th:value="${keyword}">
-                    </div>
-
-                    <div class="col-md-2">
-                        <label class="form-label">Brand ID</label>
-                        <input type="number" name="brandId"
-                               class="form-control" min="1"
-                               th:value="${brandId}">
-                    </div>
-
-                    <div class="col-md-2">
-                        <label class="form-label">Category ID</label>
-                        <input type="number" name="categoryId"
-                               class="form-control" min="1"
-                               th:value="${categoryId}">
-                    </div>
-
-                    <div class="col-md-2">
-                        <label class="form-label">Sort By</label>
-                        <select name="sortBy" class="form-select">
-                            <option value="id" th:selected="${sortBy == 'id'}">ID</option>
-                            <option value="name" th:selected="${sortBy == 'name'}">Name</option>
-                            <option value="sku" th:selected="${sortBy == 'sku'}">SKU</option>
-                            <option value="unitPrice" th:selected="${sortBy == 'unitPrice'}">Price</option>
-                        </select>
-                    </div>
-
-                    <div class="col-md-2">
-                        <label class="form-label">Order</label>
-                        <select name="direction" class="form-select">
-                            <option value="asc" th:selected="${direction == 'asc'}">Ascending</option>
-                            <option value="desc" th:selected="${direction == 'desc'}">Descending</option>
-                        </select>
-                    </div>
-
-                    <div class="col-md-2">
-                        <label class="form-label">Page Size</label>
-                        <select name="size" class="form-select">
-                            <option value="5" th:selected="${size == 5}">5</option>
-                            <option value="10" th:selected="${size == 10}">10</option>
-                            <option value="20" th:selected="${size == 20}">20</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="d-flex flex-wrap gap-2 mt-3">
-                    <button type="submit" class="btn btn-primary">
-                        Apply Filters
-                    </button>
-                    <a th:href="@{/products}" class="btn btn-outline-secondary">
-                        Reset
-                    </a>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Products table -->
-    <div class="card border-0 shadow-sm">
-        <div class="card-body">
-
-            <div class="d-flex justify-content-between align-items-center mb-3">
-                <h4 class="mb-0">Inventory Products</h4>
-                <span class="badge bg-secondary"
-                      th:text="|${totalItems} products|">0 products</span>
             </div>
-
-            <div class="table-responsive">
-                <table class="table table-hover align-middle">
-                    <thead class="table-light">
-                    <tr>
-                        <th>ID</th>
-                        <th>Name</th>
-                        <th>SKU</th>
-                        <th>Description</th>
-                        <th>Price</th>
-                        <th>Brand ID</th>
-                        <th>Category ID</th>
-                        <th>Actions</th>
-                    </tr>
-                    </thead>
-
-                    <tbody>
-                    <tr th:each="product : ${products}">
-                        <td th:text="${product.id}"></td>
-                        <td th:text="${product.name}"></td>
-                        <td th:text="${product.sku}"></td>
-                        <td th:text="${product.description}"></td>
-                        <td th:text="${product.unitPrice}"></td>
-                        <td th:text="${product.brandId}"></td>
-                        <td th:text="${product.categoryId}"></td>
-                        <td>
-                            <div class="d-flex gap-2">
-                                <a class="btn btn-sm btn-outline-primary"
-                                   th:href="@{/products/edit/{id}(id=${product.id})}">
-                                    Edit
-                                </a>
-
-                                <form th:action="@{/products/delete/{id}(id=${product.id})}"
-                                      method="post"
-                                      onsubmit="return confirm('Delete this product?');">
-                                    <button type="submit"
-                                            class="btn btn-sm btn-outline-danger">
-                                        Delete
-                                    </button>
-                                </form>
-                            </div>
-                        </td>
-                    </tr>
-
-                    <tr th:if="${#lists.isEmpty(products)}">
-                        <td colspan="8" class="text-center text-muted py-5">
-                            No products found. Try changing your filters or add a product.
-                        </td>
-                    </tr>
-                    </tbody>
-                </table>
->>>>>>> a10daf3fb2be1171e69885481e378b65189d4c12
-            </div>
-
-            <!-- Pagination -->
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-3">
-                <span class="text-muted"
-                      th:text="${totalPages > 0}
-                          ? |Page ${currentPage + 1} of ${totalPages}|
-                          : 'No pages available'">
-                </span>
-
-                <nav th:if="${totalPages > 1}">
-                    <ul class="pagination mb-0">
-
-                        <li class="page-item"
-                            th:classappend="${currentPage == 0} ? 'disabled'">
-                            <a class="page-link"
-                               th:href="@{/products(
-                                   page=${currentPage - 1},
-                                   size=${size},
-                                   keyword=${keyword},
-                                   brandId=${brandId},
-                                   categoryId=${categoryId},
-                                   sortBy=${sortBy},
-                                   direction=${direction})}">
-                                Previous
-                            </a>
-                        </li>
-
-                        <li class="page-item"
-                            th:each="pageNumber : ${#numbers.sequence(0, totalPages - 1)}"
-                            th:classappend="${pageNumber == currentPage} ? 'active'">
-                            <a class="page-link"
-                               th:text="${pageNumber + 1}"
-                               th:href="@{/products(
-                                   page=${pageNumber},
-                                   size=${size},
-                                   keyword=${keyword},
-                                   brandId=${brandId},
-                                   categoryId=${categoryId},
-                                   sortBy=${sortBy},
-                                   direction=${direction})}">
-                            </a>
-                        </li>
-
-                        <li class="page-item"
-                            th:classappend="${currentPage + 1 >= totalPages} ? 'disabled'">
-                            <a class="page-link"
-                               th:href="@{/products(
-                                   page=${currentPage + 1},
-                                   size=${size},
-                                   keyword=${keyword},
-                                   brandId=${brandId},
-                                   categoryId=${categoryId},
-                                   sortBy=${sortBy},
-                                   direction=${direction})}">
-                                Next
-                            </a>
-                        </li>
-                    </ul>
-                </nav>
-            </div>
-
         </div>
-
 
         <!-- Current User -->
-
         <div class="col-md-4">
-
             <div class="stat-card">
-
                 <div class="d-flex align-items-center gap-3">
 
                     <div class="stat-icon icon-purple">
-
                         <i class="bi bi-person-circle"></i>
-
                     </div>
 
                     <div>
-
                         <div class="stat-label">
                             CURRENT USER
                         </div>
@@ -664,32 +398,22 @@
                               th:text="${currentRole}">
                             ROLE
                         </span>
-
                     </div>
 
                 </div>
-
             </div>
-
         </div>
 
-
         <!-- Access Status -->
-
         <div class="col-md-4">
-
             <div class="stat-card">
-
                 <div class="d-flex align-items-center gap-3">
 
                     <div class="stat-icon icon-green">
-
                         <i class="bi bi-shield-check"></i>
-
                     </div>
 
                     <div>
-
                         <div class="stat-label">
                             ACCESS STATUS
                         </div>
@@ -701,20 +425,15 @@
                         <small class="text-muted">
                             Role-based access enabled
                         </small>
-
                     </div>
 
                 </div>
-
             </div>
-
         </div>
 
     </section>
 
-
     <!-- Role-Based Security Notice -->
-
     <div class="security-notice mb-4">
 
         <div class="d-flex align-items-center gap-3">
@@ -722,64 +441,226 @@
             <i class="bi bi-shield-lock-fill fs-4"></i>
 
             <div th:if="${isAdmin}">
-
                 <strong>Administrator Access</strong>
 
                 <div>
                     You have permission to view, create,
                     edit and delete inventory products.
                 </div>
-
             </div>
 
             <div th:unless="${isAdmin}">
-
                 <strong>Staff Access</strong>
 
                 <div>
                     You can view, create and edit products.
                     Product deletion is restricted to administrators.
                 </div>
-
             </div>
 
         </div>
 
     </div>
 
+    <!-- Search and Filters -->
+    <section class="inventory-card mb-4">
+
+        <div class="inventory-header">
+            <h4 class="mb-1">
+                <i class="bi bi-funnel me-2 text-primary"></i>
+                Search and Filters
+            </h4>
+
+            <p class="text-muted small mb-0">
+                Find products using search, filters and sorting.
+            </p>
+        </div>
+
+        <div class="p-4">
+
+            <form th:action="@{/products}" method="get">
+
+                <input type="hidden" name="page" value="0">
+
+                <div class="row g-3">
+
+                    <!-- Search -->
+                    <div class="col-lg-4 col-md-6">
+
+                        <label for="keyword" class="form-label">
+                            Search Products
+                        </label>
+
+                        <input type="text"
+                               id="keyword"
+                               name="keyword"
+                               class="form-control"
+                               placeholder="Product name or SKU"
+                               th:value="${keyword}">
+                    </div>
+
+                    <!-- Brand -->
+                    <div class="col-lg-2 col-md-6">
+
+                        <label for="brandId" class="form-label">
+                            Brand ID
+                        </label>
+
+                        <input type="number"
+                               id="brandId"
+                               name="brandId"
+                               class="form-control"
+                               min="1"
+                               th:value="${brandId}">
+                    </div>
+
+                    <!-- Category -->
+                    <div class="col-lg-2 col-md-6">
+
+                        <label for="categoryId" class="form-label">
+                            Category ID
+                        </label>
+
+                        <input type="number"
+                               id="categoryId"
+                               name="categoryId"
+                               class="form-control"
+                               min="1"
+                               th:value="${categoryId}">
+                    </div>
+
+                    <!-- Sort By -->
+                    <div class="col-lg-2 col-md-6">
+
+                        <label for="sortBy" class="form-label">
+                            Sort By
+                        </label>
+
+                        <select id="sortBy"
+                                name="sortBy"
+                                class="form-select">
+
+                            <option value="id"
+                                    th:selected="${sortBy == 'id'}">
+                                ID
+                            </option>
+
+                            <option value="name"
+                                    th:selected="${sortBy == 'name'}">
+                                Name
+                            </option>
+
+                            <option value="sku"
+                                    th:selected="${sortBy == 'sku'}">
+                                SKU
+                            </option>
+
+                            <option value="unitPrice"
+                                    th:selected="${sortBy == 'unitPrice'}">
+                                Price
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <!-- Sort Direction -->
+                    <div class="col-lg-2 col-md-6">
+
+                        <label for="direction" class="form-label">
+                            Order
+                        </label>
+
+                        <select id="direction"
+                                name="direction"
+                                class="form-select">
+
+                            <option value="asc"
+                                    th:selected="${direction == 'asc'}">
+                                Ascending
+                            </option>
+
+                            <option value="desc"
+                                    th:selected="${direction == 'desc'}">
+                                Descending
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <!-- Page Size -->
+                    <div class="col-lg-2 col-md-6">
+
+                        <label for="size" class="form-label">
+                            Page Size
+                        </label>
+
+                        <select id="size"
+                                name="size"
+                                class="form-select">
+
+                            <option value="5"
+                                    th:selected="${size == 5}">
+                                5
+                            </option>
+
+                            <option value="10"
+                                    th:selected="${size == 10}">
+                                10
+                            </option>
+
+                            <option value="20"
+                                    th:selected="${size == 20}">
+                                20
+                            </option>
+
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 mt-4">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        <i class="bi bi-search me-1"></i>
+                        Apply Filters
+                    </button>
+
+                    <a th:href="@{/products}"
+                       class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-counterclockwise me-1"></i>
+                        Reset
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
 
     <!-- Inventory Table -->
-
     <section class="inventory-card">
 
         <div class="inventory-header">
 
-            <div class="d-flex flex-wrap justify-content-between
-                        align-items-center gap-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
 
                 <div>
-
                     <h4 class="mb-1">
-
                         <i class="bi bi-boxes me-2 text-primary"></i>
-
                         Inventory Products
-
                     </h4>
 
                     <p class="text-muted small mb-0">
                         View and manage your registered products.
                     </p>
-
                 </div>
 
-                <span class="badge rounded-pill
-                             text-bg-light border px-3 py-2">
+                <span class="badge rounded-pill text-bg-light border px-3 py-2">
 
-                    <span th:text="${#lists.size(products)}">
-                        0
-                    </span>
-
+                    <span th:text="${totalItems}">0</span>
                     Products
 
                 </span>
@@ -788,16 +669,13 @@
 
         </div>
 
-
         <!-- Product Records -->
-
         <div class="table-responsive"
              th:unless="${#lists.isEmpty(products)}">
 
             <table class="table table-hover inventory-table">
 
                 <thead>
-
                     <tr>
                         <th scope="col">ID</th>
                         <th scope="col">Product Name</th>
@@ -808,7 +686,6 @@
                         <th scope="col">Category ID</th>
                         <th scope="col">Actions</th>
                     </tr>
-
                 </thead>
 
                 <tbody>
@@ -816,27 +693,19 @@
                     <tr th:each="product : ${products}">
 
                         <!-- Product ID -->
-
                         <td>
-
                             <span class="id-badge"
                                   th:text="${'#' + product.id}">
                                 #1
                             </span>
-
                         </td>
 
-
                         <!-- Product Name -->
-
                         <td>
-
                             <div class="d-flex align-items-center gap-3">
 
                                 <div class="product-avatar">
-
                                     <i class="bi bi-box-seam"></i>
-
                                 </div>
 
                                 <span class="product-name"
@@ -845,79 +714,58 @@
                                 </span>
 
                             </div>
-
                         </td>
 
-
                         <!-- SKU -->
-
                         <td>
-
                             <span class="sku-badge"
                                   th:text="${product.sku}">
                                 SKU-001
                             </span>
-
                         </td>
 
-
                         <!-- Description -->
-
                         <td class="product-description"
                             th:text="${product.description}">
                             Product description
                         </td>
 
-
                         <!-- Price -->
-
                         <td>
-
                             <span class="price-value"
                                   th:text="${product.unitPrice != null
                                   ? '$' + #numbers.formatDecimal(product.unitPrice, 1, 2)
                                   : 'N/A'}">
                                 $0.00
                             </span>
-
                         </td>
 
-
                         <!-- Brand ID -->
-
                         <td th:text="${product.brandId}">
                             1
                         </td>
 
-
                         <!-- Category ID -->
-
                         <td th:text="${product.categoryId}">
                             1
                         </td>
 
-
                         <!-- Role-Based Actions -->
-
                         <td>
 
                             <div class="d-flex flex-wrap gap-2">
 
                                 <!-- ADMIN and STAFF -->
-
                                 <a th:if="${canManageProducts}"
                                    th:href="@{/products/edit/{id}(id=${product.id})}"
                                    class="btn btn-outline-primary action-btn">
 
                                     <i class="bi bi-pencil-square me-1"></i>
-
                                     Edit
 
                                 </a>
 
-
                                 <!-- ADMIN ONLY -->
-
                                 <button th:if="${isAdmin}"
                                         type="button"
                                         class="btn btn-outline-danger action-btn"
@@ -927,7 +775,6 @@
                                         data-delete-url=@{/products/delete/{id}(id=${product.id})}">
 
                                     <i class="bi bi-trash3 me-1"></i>
-
                                     Delete
 
                                 </button>
@@ -944,25 +791,20 @@
 
         </div>
 
-
         <!-- Empty Inventory State -->
-
         <div th:if="${#lists.isEmpty(products)}"
              class="empty-state">
 
             <div class="empty-icon">
-
                 <i class="bi bi-box-seam"></i>
-
             </div>
 
             <h4 class="fw-bold">
-                Your inventory is empty
+                No products found
             </h4>
 
             <p class="text-muted">
-                Get started by adding your first product
-                to StockFlow.
+                Try changing your filters or add a product to StockFlow.
             </p>
 
             <a th:if="${canManageProducts}"
@@ -970,47 +812,136 @@
                class="btn btn-primary rounded-3 px-4">
 
                 <i class="bi bi-plus-circle me-2"></i>
+                Add Product
 
-                Add First Product
+            </a>
+
+            <a th:href="@{/products}"
+               class="btn btn-outline-secondary rounded-3 px-4">
+
+                Reset Filters
 
             </a>
 
         </div>
 
-    </section>
+        <!-- Pagination -->
+        <div class="px-4 py-4 border-top">
 
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
 
-    <!-- Footer -->
+                <span class="text-muted"
+                      th:text="${totalPages > 0}
+                      ? |Page ${currentPage + 1} of ${totalPages}|
+                      : 'No pages available'">
+                </span>
 
-    <footer class="text-center mt-5">
+                <nav th:if="${totalPages > 1}"
+                     aria-label="Product pagination">
 
-        <i class="bi bi-shield-check text-success me-1"></i>
+                    <ul class="pagination flex-wrap mb-0">
 
-        StockFlow Secure Inventory Management
+                        <!-- Previous Page -->
+                        <li class="page-item"
+                            th:classappend="${currentPage == 0} ? 'disabled'">
 
-        <div class="mt-2">
+                            <span th:if="${currentPage == 0}"
+                                  class="page-link">
+                                Previous
+                            </span>
 
-            CPAN-228 | Web Application Development
+                            <a th:if="${currentPage > 0}"
+                               class="page-link"
+                               th:href="@{/products(
+                                   page=${currentPage - 1},
+                                   size=${size},
+                                   keyword=${keyword},
+                                   brandId=${brandId},
+                                   categoryId=${categoryId},
+                                   sortBy=${sortBy},
+                                   direction=${direction})}">
+
+                                Previous
+
+                            </a>
+
+                        </li>
+
+                        <!-- Page Numbers -->
+                        <li class="page-item"
+                            th:each="pageNumber : ${#numbers.sequence(0, totalPages - 1)}"
+                            th:classappend="${pageNumber == currentPage} ? 'active'">
+
+                            <a class="page-link"
+                               th:text="${pageNumber + 1}"
+                               th:href="@{/products(
+                                   page=${pageNumber},
+                                   size=${size},
+                                   keyword=${keyword},
+                                   brandId=${brandId},
+                                   categoryId=${categoryId},
+                                   sortBy=${sortBy},
+                                   direction=${direction})}">
+                            </a>
+
+                        </li>
+
+                        <!-- Next Page -->
+                        <li class="page-item"
+                            th:classappend="${currentPage + 1 >= totalPages} ? 'disabled'">
+
+                            <span th:if="${currentPage + 1 >= totalPages}"
+                                  class="page-link">
+                                Next
+                            </span>
+
+                            <a th:if="${currentPage + 1 < totalPages}"
+                               class="page-link"
+                               th:href="@{/products(
+                                   page=${currentPage + 1},
+                                   size=${size},
+                                   keyword=${keyword},
+                                   brandId=${brandId},
+                                   categoryId=${categoryId},
+                                   sortBy=${sortBy},
+                                   direction=${direction})}">
+
+                                Next
+
+                            </a>
+
+                        </li>
+
+                    </ul>
+
+                </nav>
+
+            </div>
 
         </div>
 
-        <div class="mt-1">
+    </section>
 
+    <!-- Footer -->
+    <footer class="text-center mt-5">
+
+        <i class="bi bi-shield-check text-success me-1"></i>
+        StockFlow Secure Inventory Management
+
+        <div class="mt-2">
+            CPAN-228 | Web Application Development
+        </div>
+
+        <div class="mt-1">
             Developed by Abhinass Singh,
             Harpreet Kaur and Inderjeet Gharu
-
         </div>
 
     </footer>
 
 </main>
 
-<<<<<<< HEAD
-
-<!-- =========================================
-     ADMIN-ONLY DELETE CONFIRMATION MODAL
-     ========================================= -->
-
+<!-- ADMIN-ONLY DELETE CONFIRMATION MODAL -->
 <div th:if="${isAdmin}"
      class="modal fade"
      id="deleteProductModal"
@@ -1025,9 +956,7 @@
             <div class="modal-body text-center p-5">
 
                 <div class="delete-icon">
-
                     <i class="bi bi-trash3-fill"></i>
-
                 </div>
 
                 <h4 id="deleteModalTitle" class="fw-bold">
@@ -1045,19 +974,16 @@
                 <p class="small text-danger">
 
                     <i class="bi bi-exclamation-triangle me-1"></i>
-
                     This action cannot be undone.
 
                 </p>
 
                 <!-- Secure POST Form -->
-
                 <form id="deleteProductForm"
                       th:action="@{/products}"
                       method="post">
 
-                    <div class="d-flex justify-content-center
-                                flex-wrap gap-3 mt-4">
+                    <div class="d-flex justify-content-center flex-wrap gap-3 mt-4">
 
                         <button type="button"
                                 class="btn btn-light border px-4"
@@ -1073,7 +999,6 @@
                                 disabled>
 
                             <i class="bi bi-trash3 me-2"></i>
-
                             Delete Product
 
                         </button>
@@ -1090,72 +1015,57 @@
 
 </div>
 
-
 <!-- Bootstrap JavaScript -->
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-
 <!-- Delete Modal JavaScript -->
-
 <script>
 
-    const deleteModal = document.getElementById(
-        'deleteProductModal'
-    );
+    const deleteModal = document.getElementById('deleteProductModal');
 
     if (deleteModal) {
 
-        deleteModal.addEventListener(
-            'show.bs.modal',
-            function (event) {
+        deleteModal.addEventListener('show.bs.modal', function (event) {
 
-                const button = event.relatedTarget;
+            const button = event.relatedTarget;
 
-                const confirmButton = document.getElementById(
-                    'confirmDeleteButton'
-                );
+            const confirmButton = document.getElementById(
+                'confirmDeleteButton'
+            );
 
-                confirmButton.disabled = true;
+            confirmButton.disabled = true;
 
-                if (!button) {
-                    return;
-                }
-
-                const productName = button.getAttribute(
-                    'data-product-name'
-                );
-
-                const deleteUrl = button.getAttribute(
-                    'data-delete-url'
-                );
-
-                if (!deleteUrl) {
-                    return;
-                }
-
-                document.getElementById(
-                    'deleteProductName'
-                ).textContent = productName;
-
-                document.getElementById(
-                    'deleteProductForm'
-                ).action = deleteUrl;
-
-                confirmButton.disabled = false;
-
+            if (!button) {
+                return;
             }
-        );
+
+            const productName = button.getAttribute(
+                'data-product-name'
+            );
+
+            const deleteUrl = button.getAttribute(
+                'data-delete-url'
+            );
+
+            if (!deleteUrl) {
+                return;
+            }
+
+            document.getElementById(
+                'deleteProductName'
+            ).textContent = productName;
+
+            document.getElementById(
+                'deleteProductForm'
+            ).action = deleteUrl;
+
+            confirmButton.disabled = false;
+
+        });
 
     }
 
 </script>
-=======
-<footer class="text-center text-muted py-4">
-    StockFlow | CPAN-228 Web Application Development
-</footer>
->>>>>>> a10daf3fb2be1171e69885481e378b65189d4c12
 
 </body>
-
 </html>

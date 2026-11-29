@@ -1,0 +1,562 @@
+
+/* ==========================================
+   StockFlow - Administration Module
+   Developed by Inderjeet Singh Gharu
+   CPAN-228 - Project Deliverable 2
+   ========================================== */
+
+:root {
+    --admin-navy: #14243d;
+    --admin-blue: #2563eb;
+    --admin-light: #f1f5f9;
+    --admin-white: #ffffff;
+    --admin-text: #1e293b;
+    --admin-muted: #64748b;
+    --admin-border: #e2e8f0;
+    --admin-success: #16a34a;
+    --admin-danger: #dc2626;
+}
+
+/* General Layout */
+
+.admin-body {
+    background-color: var(--admin-light);
+    color: var(--admin-text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    min-height: 100vh;
+}
+
+.admin-container {
+    padding: 28px;
+    max-width: 1920px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-weight: 700;
+    color: var(--admin-navy);
+}
+
+/* Admin Sidebar */
+
+.admin-sidebar {
+    background: var(--admin-navy);
+    border-radius: 16px;
+    padding: 22px 14px;
+    color: white;
+    min-height: 580px;
+    position: sticky;
+    top: 24px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px 24px;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.sidebar-brand i {
+    color: #60a5fa;
+    font-size: 24px;
+}
+
+.sidebar-label {
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    margin: 12px 10px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 12px;
+    margin-bottom: 6px;
+    border-radius: 9px;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+}
+
+.sidebar-link i {
+    font-size: 17px;
+}
+
+.sidebar-link:hover {
+    background: #263d5c;
+    color: white;
+}
+
+.sidebar-link.active {
+    background: var(--admin-blue);
+    color: white;
+}
+
+.logout-link {
+    background: transparent;
+    border: none;
+    width: 100%;
+    text-align: left;
+    color: #fca5a5;
+    cursor: pointer;
+}
+
+.logout-link:hover {
+    background: rgba(220, 38, 38, 0.18);
+    color: #ffffff;
+}
+
+/* Welcome Banner */
+
+.admin-welcome {
+    background: linear-gradient(
+        120deg,
+        #14243d,
+        #1e3a5f,
+        #1d4ed8
+    );
+    color: white;
+    padding: 32px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(30, 58, 95, 0.15);
+}
+
+.admin-welcome h1 {
+    font-size: 32px;
+    font-weight: 750;
+    letter-spacing: -0.8px;
+}
+
+.admin-welcome p {
+    color: #dbeafe;
+    font-size: 15px;
+}
+
+.admin-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 7px 12px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.welcome-icon {
+    font-size: 95px;
+    color: rgba(255, 255, 255, 0.22);
+}
+
+/* Statistics Cards */
+
+.stat-card {
+    background: white;
+    padding: 24px;
+    border-radius: 14px;
+    border: 1px solid var(--admin-border);
+    height: 100%;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.09);
+}
+
+.stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.stat-card p {
+    font-size: 14px;
+    color: var(--admin-muted);
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.stat-card h2 {
+    color: var(--admin-navy);
+    font-size: 34px;
+    font-weight: 750;
+    margin-bottom: 5px;
+}
+
+.stat-card small {
+    color: var(--admin-muted);
+    font-size: 12px;
+}
+
+/* Statistics Icon Colors */
+
+.icon-blue {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.icon-purple {
+    background: #f3e8ff;
+    color: #9333ea;
+}
+
+.icon-red {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.icon-cyan {
+    background: #cffafe;
+    color: #0891b2;
+}
+
+.icon-orange {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+.icon-green {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+/* Quick Action Cards */
+
+.action-card {
+    background: white;
+    padding: 24px;
+    border: 1px solid var(--admin-border);
+    border-radius: 14px;
+    height: 100%;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+}
+
+.action-card h5 {
+    font-weight: 700;
+    color: var(--admin-navy);
+}
+
+.action-card p {
+    color: var(--admin-muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.action-icon {
+    display: inline-block;
+    font-size: 32px;
+    color: var(--admin-blue);
+    margin-bottom: 14px;
+}
+
+/* Buttons */
+
+.admin-body .btn {
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+.admin-body .btn-primary {
+    background: var(--admin-blue);
+    border-color: var(--admin-blue);
+}
+
+.admin-body .btn-primary:hover {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+}
+
+.admin-body .btn:focus-visible,
+.sidebar-link:focus-visible {
+    outline: 3px solid #60a5fa;
+    outline-offset: 3px;
+}
+
+/* Account Status */
+
+.status-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.status-box strong {
+    font-size: 25px;
+}
+
+.status-active {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-disabled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Management Page Header */
+
+.admin-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.admin-page-header h1 {
+    color: var(--admin-navy);
+    font-weight: 750;
+    font-size: 30px;
+    margin-bottom: 6px;
+}
+
+.admin-page-header p {
+    color: var(--admin-muted);
+    margin-bottom: 0;
+}
+
+/* Management Tables */
+
+.admin-table-card {
+    background: white;
+    border: 1px solid var(--admin-border);
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+}
+
+.admin-body .table {
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+.admin-body .table thead th {
+    background: #f8fafc;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 15px;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--admin-border);
+}
+
+.admin-body .table tbody td {
+    padding: 16px 15px;
+    vertical-align: middle;
+    border-color: #edf2f7;
+}
+
+.admin-body .table tbody tr:hover td {
+    background-color: #f8fafc;
+}
+
+.table-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* Role Badges */
+
+.role-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.role-admin {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.role-staff {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.role-viewer {
+    background: #dcfce7;
+    color: #166534;
+}
+
+/* Account Badges */
+
+.account-enabled {
+    background: #dcfce7;
+    color: #166534;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.account-disabled {
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Forms */
+
+.admin-form-card {
+    background: white;
+    border: 1px solid var(--admin-border);
+    border-radius: 14px;
+    padding: 28px;
+}
+
+.admin-body .form-label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.admin-body .form-control,
+.admin-body .form-select {
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    padding: 11px 14px;
+}
+
+.admin-body .form-control:focus,
+.admin-body .form-select:focus {
+    border-color: var(--admin-blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Empty State */
+
+.empty-state {
+    text-align: center;
+    padding: 50px 20px;
+    color: var(--admin-muted);
+}
+
+.empty-state i {
+    display: block;
+    font-size: 48px;
+    color: #94a3b8;
+    margin-bottom: 16px;
+}
+
+/* Alerts */
+
+.admin-body .alert {
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+/* Footer */
+
+.admin-footer {
+    text-align: center;
+    color: var(--admin-muted);
+    padding: 24px 10px;
+    border-top: 1px solid var(--admin-border);
+    font-size: 13px;
+}
+
+.admin-footer p {
+    font-weight: 600;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 991.98px) {
+
+    .admin-container {
+        padding: 18px;
+    }
+
+    .admin-sidebar {
+        position: static;
+        min-height: auto;
+    }
+
+    .admin-welcome {
+        padding: 26px;
+    }
+
+    .admin-welcome h1 {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 575.98px) {
+
+    .admin-container {
+        padding: 12px;
+    }
+
+    .admin-welcome {
+        padding: 22px;
+    }
+
+    .admin-welcome h1 {
+        font-size: 25px;
+    }
+
+    .stat-card,
+    .action-card,
+    .admin-table-card,
+    .admin-form-card {
+        padding: 18px;
+    }
+
+    .stat-card h2 {
+        font-size: 28px;
+    }
+
+    .admin-page-header h1 {
+        font-size: 25px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .admin-body *,
+    .admin-body *::before,
+    .admin-body *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .stat-card:hover {
+        transform: none;
+    }
+}
