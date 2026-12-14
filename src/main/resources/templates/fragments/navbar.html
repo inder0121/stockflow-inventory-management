@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 
@@ -111,6 +110,25 @@
 
                 </li>
 
+                <!-- Deliverable 3 - Abhinass Singh -->
+                <!-- Live Inventory Microservice -->
+                <li class="nav-item"
+                    th:if="${canManageProducts == true}">
+
+                    <a class="nav-link fw-semibold"
+                       th:href="@{/inventory/live}">
+
+                        <i class="bi bi-arrow-repeat me-1"></i>
+                        Live Inventory
+
+                        <span class="badge bg-primary ms-1">
+                            NEW
+                        </span>
+
+                    </a>
+
+                </li>
+
                 <!-- ADMIN ONLY - Inderjeet Singh Gharu -->
                 <li class="nav-item"
                     th:if="${isAdmin == true}">
@@ -180,6 +198,19 @@
                               th:text="${currentUsername}">
                             Username
                         </span>
+
+                    </li>
+
+                    <!-- Live Inventory Quick Access - Abhinass Singh -->
+                    <li th:if="${canManageProducts == true}">
+
+                        <a class="dropdown-item"
+                           th:href="@{/inventory/live}">
+
+                            <i class="bi bi-arrow-repeat me-2"></i>
+                            Live Inventory
+
+                        </a>
 
                     </li>
 
