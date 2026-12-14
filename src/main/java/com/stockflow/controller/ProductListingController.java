@@ -8,6 +8,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
+import jakarta.servlet.http.HttpServletRequest;
 import java.util.List;
 
 @Controller
@@ -21,12 +22,18 @@ public class ProductListingController {
 
     // Display all products
     @GetMapping("/catalog")
-    public String showProductCatalog(Model model) {
+    public String showProductCatalog(
+            Model model,
+            HttpServletRequest request) {
 
         List<Product> products = productService.getAllProducts();
 
+        boolean canManageProducts = request.isUserInRole("ADMIN") ||
+                request.isUserInRole("STAFF");
+
         model.addAttribute("products", products);
         model.addAttribute("pageTitle", "StockFlow Product Catalog");
+        model.addAttribute("canManageProducts", canManageProducts);
 
         return "product-listing";
     }
@@ -35,7 +42,8 @@ public class ProductListingController {
     @GetMapping("/catalog/{id}")
     public String showProductDetails(
             @PathVariable Long id,
-            Model model) {
+            Model model,
+            HttpServletRequest request) {
 
         Product product = productService.getProductById(id).orElse(null);
 
@@ -43,8 +51,12 @@ public class ProductListingController {
             return "redirect:/catalog";
         }
 
+        boolean canManageProducts = request.isUserInRole("ADMIN") ||
+                request.isUserInRole("STAFF");
+
         model.addAttribute("product", product);
         model.addAttribute("pageTitle", "Product Details");
+        model.addAttribute("canManageProducts", canManageProducts);
 
         return "product-details";
     }
