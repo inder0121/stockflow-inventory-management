@@ -10,7 +10,7 @@ The application allows users to manage inventory products, search and filter rec
 |---|---|---|
 | Abhinass Singh | Role-Based Authorization and Security | RestTemplate Integration, Live Inventory Dashboard, Stock Movement UI and Error Handling |
 | Harpreet Kaur | User Registration and Authentication | Inventory Microservice |
-| Inderjeet Singh Gharu | Admin Dashboard and Management | Pending team update |
+| Inderjeet Singh Gharu | Admin Dashboard and Management | Admin inventory analytics, catalog navigation fixes and sample product initialization |
 
 ## Deliverable 1 Features
 
@@ -123,6 +123,16 @@ The integration allows authorized users to retrieve inventory information and su
 - Profile dropdown quick access
 - Responsive Bootstrap and Thymeleaf interface
 
+### Admin Inventory Analytics and Catalog Improvements
+
+Developed by Inderjeet Singh Gharu.
+
+- Admin inventory analytics integration with the microservice.
+- Product-level stock balances and stock status reporting.
+- Low-stock and out-of-stock product counts.
+- Sample catalog products for demonstration.
+- Role-appropriate catalog navigation and improved product details interface.
+
 ### Main Application Integration Files
 
 | File | Responsibility |
@@ -185,6 +195,11 @@ The main application communicates with the inventory microservice using RestTemp
 |---|---|---|
 | GET | /api/inventory | Retrieve inventory movement records |
 | POST | /api/inventory | Create a new inventory movement |
+| GET | /api/inventory/analytics | Retrieve aggregate and per-product stock analytics |
+
+The analytics endpoint returns total products, movement count, incoming stock, outgoing stock, available stock, low-stock and out-of-stock counts, and per-product stock summaries.
+
+A recorded analytics response after manual testing contained 5 products, 12 movements, 605 incoming units, 180 outgoing units, 425 available units, 1 low-stock product and 0 out-of-stock products.
 
 ### Example Inventory Request
 
@@ -565,13 +580,19 @@ The following table records the current integration testing status for Deliverab
 | Stock IN through main application | Stock increases | Pending verification |
 | Stock OUT through main application | Stock decreases | Pending verification |
 | Invalid quantity submission | Invalid input rejected | Pending verification |
-| Microservice offline handling | Warning displayed | Pending verification |
+| Microservice offline handling | Warning displayed and form disabled | Passed |
 | Microservice recovery | Inventory data displayed again | Pending verification |
 | ADMIN access | Full inventory access | Pending verification |
 | STAFF access | Inventory management access | Pending verification |
 | VIEWER product restriction | Access denied | Passed |
-| VIEWER live inventory restriction | Access denied | Pending verification |
+| VIEWER live inventory restriction | Access denied | Passed |
+| VIEWER catalog access | Five sample products displayed | Passed |
+| Product details | Laptop details displayed | Passed |
+| Analytics API | Aggregate and per-product stock data returned | Passed |
+| Negative quantity via REST API | HTTP 400 Bad Request | Passed |
 | Main application regression tests | Existing features remain operational | Pending verification |
+
+Final combined-branch automated test results, product identity consistency across databases, and remaining pending integration checks must be verified before claiming complete test coverage.
 
 ### Offline Recovery Testing Procedure
 
@@ -697,7 +718,10 @@ Each team member develops their assigned functionality in a separate feature bra
 - User administration
 - Account management
 - Administrator statistics
-- Deliverable 3 contribution pending team update
+- Admin inventory analytics integration
+- Product catalog navigation and product details improvements
+- Sample product initialization
+- Final integration testing and documentation
 
 ## Academic Information
 

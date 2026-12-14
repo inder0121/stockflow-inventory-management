@@ -1,5 +1,6 @@
 package com.stockflow.inventory.controller;
 
+import com.stockflow.inventory.dto.StockSummaryDTO;
 import com.stockflow.inventory.model.InventoryMovement;
 import com.stockflow.inventory.service.InventoryMovementService;
 
@@ -10,12 +11,13 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Map;
 
 /*
  * StockFlow Inventory Microservice
  * Deliverable 3
- * Developed by Harpreet Kaur
+ *
+ * REST CRUD Operations - Harpreet Kaur
+ * Custom Stock Summary DTO Integration - Inderjeet Singh Gharu
  */
 
 @RestController
@@ -39,6 +41,7 @@ public class InventoryMovementController {
     @GetMapping("/{id}")
     public InventoryMovement getMovementById(
             @PathVariable Long id) {
+
         return service.getMovementById(id);
     }
 
@@ -81,19 +84,21 @@ public class InventoryMovementController {
         return service.getMovementsByProduct(productId);
     }
 
-    // Custom endpoint - Calculate available stock
+    // Custom Stock Summary DTO - Inderjeet Singh Gharu
     @GetMapping("/stock/{productId}")
-    public Map<String, Long> calculateStock(
+    public StockSummaryDTO calculateStock(
             @PathVariable Long productId) {
 
         long stockIn = service.calculateTotalStockIn(productId);
+
         long stockOut = service.calculateTotalStockOut(productId);
 
-        return Map.of(
-                "productId", productId,
-                "totalStockIn", stockIn,
-                "totalStockOut", stockOut,
-                "availableStock", stockIn - stockOut
-        );
+        long availableStock = stockIn - stockOut;
+
+        return new StockSummaryDTO(
+                productId,
+                stockIn,
+                stockOut,
+                availableStock);
     }
 }
