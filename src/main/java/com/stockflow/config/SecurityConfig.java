@@ -16,6 +16,7 @@ import com.stockflow.service.CustomUserDetailsService;
 
 // Role-Based Security - Abhinass Singh
 // Database Authentication - Harpreet Kaur
+// Deliverable 3 Microservice Security - Abhinass Singh
 
 @Configuration
 @EnableWebSecurity
@@ -82,7 +83,21 @@ public class SecurityConfig {
                         "/products/**"
                 ).hasAnyRole("ADMIN", "STAFF")
 
-                // Inventory dashboard and statistics API
+                // Deliverable 3 - Abhinass Singh
+                // Live inventory dashboard access
+                .requestMatchers(
+                        HttpMethod.GET,
+                        "/inventory/live"
+                ).hasAnyRole("ADMIN", "STAFF")
+
+                // Deliverable 3 - Abhinass Singh
+                // Secure Stock IN and Stock OUT operations
+                .requestMatchers(
+                        HttpMethod.POST,
+                        "/inventory/live/movement"
+                ).hasAnyRole("ADMIN", "STAFF")
+
+                // Existing inventory dashboard and statistics API
                 .requestMatchers(
                         "/inventory/**",
                         "/api/products/statistics"
